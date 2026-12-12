@@ -1,96 +1,49 @@
-
-
-\## Entity Relationship Diagram
-
-
-
-```mermaid
-
 erDiagram
+    USERS --o{ DOCUMENTS : creates
+    CATEGORIES --o{ DOCUMENTS : contains
+    DOCUMENTS --o{ DOCUMENT_TAGS : has
+    TAGS --o{ DOCUMENT_TAGS : assigned_to
 
-&#x20;   USERS ||--o{ DOCUMENTS : creates
+    USERS {
+        INTEGER id PK
+        VARCHAR(120) full_name "NOT NULL"
+        VARCHAR(255) email UK "NOT NULL"
+        VARCHAR(255) password_hash "NOT NULL"
+        TIMESTAMPTZ created_at "NOT NULL"
+        TIMESTAMPTZ updated_at "NOT NULL"
+    }
 
-&#x20;   CATEGORIES ||--o{ DOCUMENTS : contains
+    CATEGORIES {
+        INTEGER id PK
+        VARCHAR(100) name UK "NOT NULL"
+        VARCHAR(120) slug UK "NOT NULL"
+        TEXT description
+        TIMESTAMPTZ created_at "NOT NULL"
+    }
 
-&#x20;   DOCUMENTS ||--o{ DOCUMENT\_TAGS : has
+    DOCUMENTS {
+        INTEGER id PK
+        VARCHAR(200) title "NOT NULL"
+        VARCHAR(220) slug UK "NOT NULL"
+        TEXT summary
+        TEXT content "NOT NULL"
+        VARCHAR(20) status "CHECK: draft, published, archived"
+        INTEGER author_id FK "NOT NULL"
+        INTEGER category_id FK "NOT NULL"
+        TIMESTAMPTZ published_at
+        TIMESTAMPTZ created_at "NOT NULL"
+        TIMESTAMPTZ updated_at "NOT NULL"
+    }
 
-&#x20;   TAGS ||--o{ DOCUMENT\_TAGS : assigned\_to
+    TAGS {
+        INTEGER id PK
+        VARCHAR(50) name UK "NOT NULL"
+        VARCHAR(60) slug UK "NOT NULL"
+        TIMESTAMPTZ created_at "NOT NULL"
+    }
 
-
-
-&#x20;   USERS {
-
-&#x20;       BIGINT id PK
-
-&#x20;       VARCHAR username UK
-
-&#x20;       VARCHAR email UK
-
-&#x20;       VARCHAR password\_hash
-
-&#x20;       TIMESTAMPTZ created\_at
-
-&#x20;   }
-
-
-
-&#x20;   DOCUMENTS {
-
-&#x20;       BIGINT id PK
-
-&#x20;       VARCHAR title
-
-&#x20;       TEXT content
-
-&#x20;       VARCHAR status
-
-&#x20;       BIGINT user\_id FK
-
-&#x20;       BIGINT category\_id FK
-
-&#x20;       TIMESTAMPTZ created\_at
-
-&#x20;       TIMESTAMPTZ updated\_at
-
-&#x20;   }
-
-
-
-&#x20;   CATEGORIES {
-
-&#x20;       BIGINT id PK
-
-&#x20;       VARCHAR name UK
-
-&#x20;       TEXT description
-
-&#x20;       TIMESTAMPTZ created\_at
-
-&#x20;   }
-
-
-
-&#x20;   TAGS {
-
-&#x20;       BIGINT id PK
-
-&#x20;       VARCHAR name UK
-
-&#x20;       TIMESTAMPTZ created\_at
-
-&#x20;   }
-
-
-
-&#x20;   DOCUMENT\_TAGS {
-
-&#x20;       BIGINT document\_id PK, FK
-
-&#x20;       BIGINT tag\_id PK, FK
-
-&#x20;   }
-
-```
-
-
-
+    DOCUMENT_TAGS {
+        INTEGER document_id PK, FK
+        INTEGER tag_id PK, FK
+        TIMESTAMPTZ assigned_at "NOT NULL"
+    }
